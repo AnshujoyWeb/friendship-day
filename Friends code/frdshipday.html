@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day Surprise</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&family=Special+Elite&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./frdship.css">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <!-- Continuous Animated Emoji Rain Container -->
+    <div class="emoji-rain-container" id="emojiContainer"></div>
+
+    <!-- PAGE 1: Input Form Card -->
+    <div class="card" id="formCard">
+        <div class="tagline">✨ A LITTLE SOMETHING FOR A SPECIAL SOMEONE</div>
+        <h1 class="form-title">Happy Friendship Day 💙</h1>
+        <p class="subtitle">Some friendships make life more beautiful.</p>
+
+        <form id="friendForm" onsubmit="handleGenerate(event)">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="yourName">Your name</label>
+                    <input type="text" id="yourName" value="Himanshu" placeholder="Your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="friendName">Friend's name</label>
+                    <input type="text" id="friendName" placeholder="Enter name" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Generate Surprise ✨</button>
+        </form>
+    </div>
+
+    <!-- PAGE 2: Main Surprise Card -->
+    <div class="card" id="surpriseCard">
+        <div class="salutation">Dear <span id="displayFriendName">payal</span>,</div>
+        
+        <p class="body-text">
+            Thank you for being an amazing friend.<br>
+            Wishing you endless happiness and unforgettable memories.
+        </p>
+        
+        <div class="greeting-header">✨ Happy Friendship Day! 💙</div>
+
+        <div class="signature">— <span id="displayYourName">shivani</span></div>
+
+        <div class="quote-box">
+            "No matter where life takes us, <span id="quoteFriendName">payal</span>, our friendship will always be one of my favorite constellations."
+        </div>
+
+        <div class="btn-row">
+            <button class="action-btn" onclick="copyMessage()">📋 Copy message</button>
+            <button class="action-btn" onclick="downloadElement('surpriseCard')">⬇️ Download card</button>
+            <button class="action-btn" onclick="shareCard()">🔗 Share</button>
+        </div>
+
+        <button class="make-another-btn" onclick="showForm()">🔄 Make another</button>
+
+        <div>
+            <a class="extra-link" onclick="openScrapbookModal()">One more surprise ›</a>
+        </div>
+    </div>
+
+    <!-- PAGE 3 / MODAL: Tile Scrapbook Card -->
+    <div id="scrapbookModal">
+        <div class="scrapbook-card" id="downloadableScrapbook">
+            <!-- Floating Decorative Stickers -->
+            <span class="sticker s1">💖</span>
+            <span class="sticker s2">⭐</span>
+            <span class="sticker s3">⭐</span>
+            <span class="sticker s4">💛</span>
+            <span class="sticker s5">💖</span>
+            <span class="sticker s6">✨</span>
+
+            <!-- Cutout Scrapbook Letter Tiles -->
+            <div class="tiles-container">
+                <!-- Row 1: HAPPY -->
+                <div class="tile-row">
+                    <span class="tile t-dark">H</span>
+                    <span class="tile t-pink">A</span>
+                    <span class="tile t-red">P</span>
+                    <span class="tile t-white">P</span>
+                    <span class="tile t-white">Y</span>
+                </div>
+                <!-- Row 2: FRIENDSHIP -->
+                <div class="tile-row">
+                    <span class="tile t-green">F</span>
+                    <span class="tile t-white">R</span>
+                    <span class="tile t-dark">I</span>
+                    <span class="tile t-yellow">E</span>
+                    <span class="tile t-pink">N</span>
+                    <span class="tile t-dark">D</span>
+                    <span class="tile t-pink">S</span>
+                    <span class="tile t-blue">H</span>
+                    <span class="tile t-blue">I</span>
+                </div>
+                <!-- Row 3: P DAY -->
+                <div class="tile-row">
+                    <span class="tile t-white">P</span>
+                    <span style="width: 10px;"></span>
+                    <span class="tile t-dark">D</span>
+                    <span class="tile t-red">A</span>
+                    <span class="tile t-pink">Y</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="btn-row">
+                <button class="action-btn" onclick="downloadElement('downloadableScrapbook')">⬇️ Download</button>
+                <button class="action-btn" onclick="shareCard()">🔗 Share</button>
+            </div>
+
+            <button class="make-another-btn" onclick="closeScrapbookModal(); showForm();">🔄 Make another</button>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="./frdship.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b0a16;
+    overflow-x: hidden;
+    position: relative;
+    color: #ffffff;
+    padding: 20px 0;
+}
+
+/* --- Continuous Bottom-to-Top Emoji Rain --- */
+.emoji-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.emoji {
+    position: absolute;
+    bottom: -60px;
+    animation: riseUp linear infinite;
+    user-select: none;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- Base Card Styling --- */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 28px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transition: all 0.4s ease;
+}
+
+/* --- PAGE 1: Form Card --- */
+#formCard {
+    background: rgba(215, 215, 225, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #2b2938;
+}
+
+.tagline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #6366f1;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.form-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 40px;
+    color: #2b2938;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #6b6978;
+    margin-bottom: 28px;
+}
+
+.form-grid {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.input-group {
+    flex: 1;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    color: #6b6978;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: #ffffff;
+    font-size: 14px;
+    color: #2b2938;
+    outline: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2b161b;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* --- PAGE 2: Surprise Card --- */
+#surpriseCard {
+    display: none;
+    background: rgba(22, 20, 42, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.salutation {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.body-text {
+    font-size: 14px;
+    color: #d1d5db;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-weight: 300;
+}
+
+.greeting-header {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #818cf8;
+    margin-bottom: 22px;
+}
+
+.quote-box {
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+    color: #e2e8f0;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+/* Buttons Styling */
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.make-another-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    color: #d1d5db;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+.extra-link {
+    display: inline-block;
+    font-size: 13px;
+    color: #cbd5e1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.extra-link:hover {
+    color: #ffffff;
+}
+
+/* --- PAGE 3 / MODAL: Collage Tile Card --- */
+#scrapbookModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+}
+
+.scrapbook-card {
+    position: relative;
+    background: #f4f1ea;
+    border-radius: 28px;
+    padding: 40px 24px 30px;
+    width: 90%;
+    max-width: 440px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    color: #333;
+    text-align: center;
+}
+
+/* Floating Stickers */
+.sticker {
+    position: absolute;
+    font-size: 20px;
+    user-select: none;
+}
+
+.s1 { top: 20px; left: 25px; }
+.s2 { top: 15px; left: 45%; }
+.s3 { top: 20px; right: 35px; }
+.s4 { top: 40px; right: 20px; }
+.s5 { bottom: 25px; right: 30px; }
+.s6 { bottom: 45px; left: 30px; }
+
+/* Letter Tiles Styling */
+.tiles-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    margin: 25px 0 35px;
+}
+
+.tile-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tile {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 2px 3px 6px rgba(0,0,0,0.18);
+    font-family: 'Courier Prime', monospace;
+    text-transform: uppercase;
+}
+
+/* Tile Colors */
+.t-dark { background: #22222b; color: #fff; transform: rotate(-2deg); }
+.t-pink { background: #e07a5f; color: #fff; transform: rotate(3deg); }
+.t-red { background: #d94e4e; color: #fff; transform: rotate(-1deg); }
+.t-white { background: #ffffff; color: #2b2938; border: 1px solid #ddd; transform: rotate(2deg); }
+.t-green { background: #81b29a; color: #fff; transform: rotate(-3deg); }
+.t-yellow { background: #f2cc8f; color: #2b2938; transform: rotate(1deg); }
+.t-blue { background: #a2d2ff; color: #2b2938; transform: rotate(-2deg); }
+
+/* Scrapbook Card Overrides */
+.scrapbook-card .action-btn {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #2b2938;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.scrapbook-card .action-btn:hover { background: #f8fafc; }
+
+.scrapbook-card .make-another-btn {
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+}
+
+.scrapbook-card .make-another-btn:hover {
+    color: #1e293b;
+    border-color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+    .tile { width: 28px; height: 36px; font-size: 17px; }
+    .form-grid, .btn-row { flex-direction: column; }
+}
